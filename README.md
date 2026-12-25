@@ -28,16 +28,15 @@ firebase.json        # Firebase Hosting caching & security headers
 
 ## Deploy to GitHub & Firebase Hosting (`clickstudio.web.app`)
 ```bash
-# 1. Create a GitHub repository named `click-studio-chishtian` and push:
-git remote add origin https://github.com/usama29ch/click-studio-chishtian.git
-git push -u origin main
+# 1. Code is already pushed to main on:
+#    https://github.com/usama29ch/click-studio-chishtian
 
 # 2. Authenticate Firebase CLI and deploy:
 npx -y firebase-tools@latest login
-npx -y firebase-tools@latest projects:create clickstudio   # if not created yet
+npx -y firebase-tools@latest projects:create click-studio-chishtian   # if not created yet
 npx -y firebase-tools@latest deploy --only hosting
 
-# 3. Enable automatic GitHub CI/CD:
+# 3. Enable automatic direct-push GitHub CI/CD:
 npx -y firebase-tools@latest init hosting:github
 ```
-This links the repository secret `FIREBASE_SERVICE_ACCOUNT_CLICKSTUDIO` used by `.github/workflows/firebase-hosting-merge.yml` and `.github/workflows/firebase-hosting-pull-request.yml`.
+This links the repository secret `FIREBASE_SERVICE_ACCOUNT_CLICK_STUDIO_CHISHTIAN` used by `.github/workflows/firebase-hosting-merge.yml` so every direct push to `main` deploys live automatically (no PR workflow).
