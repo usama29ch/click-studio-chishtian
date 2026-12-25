@@ -8,7 +8,7 @@ Modern, mobile-first, fast-loading portfolio and online event booking website fo
 - **Video Style Selector** — Interactive cards (Story Type, Cinematic Highlight, Traditional Full Event, Social Reels) synced directly with the booking form.
 - **Multi-Date Booking Calendar** — Customers can select multiple dates for Mehndi, Baraat, Walima, or Birthdays. **No dates are disabled** because multiple photographer crews can cover same-day bookings.
 - **Direct Discussion (No Online Payment)** — Generates a booking reference, saves the last inquiry locally, copies a formatted summary for Instagram/Facebook DM, opens a pre-filled WhatsApp message, and lets customers download a `.ics` calendar file.
-- **Firebase Hosting + GitHub Actions CI/CD** — Pre-configured for `clickstudioctn.web.app`.
+- **Firebase Hosting + GitHub Actions CI/CD** — Pre-configured for `click-studio-953c2.web.app`.
 
 ## Project Structure
 ```text
@@ -18,25 +18,20 @@ public/
   app.js             # Portfolio filter, lightbox, calendar & booking logic
   images/            # Responsive WebP + JPEG photography assets
 firebase.json        # Firebase Hosting caching & security headers
-.firebaserc          # Default Firebase project alias (clickstudioctn)
-.github/workflows/   # Automated Firebase Hosting deploy & PR previews
+.firebaserc          # Default Firebase project alias (click-studio-953c2)
+.github/workflows/   # Automated direct-push Firebase Hosting deploy
 ```
 
 ## Customization Checklist
 1. **WhatsApp number**: In `public/app.js`, update `https://wa.me/?text=` to `https://wa.me/92XXXXXXXXXX?text=` with the studio's real WhatsApp number.
 2. **Real studio photos**: Replace files in `public/images/` with real Click Studio photos (keeping the same filenames or updating `srcset` in `index.html` and `galleryItems` in `app.js`).
 
-## Deploy to GitHub & Firebase Hosting (`clickstudioctn.web.app`)
+## Deploy to GitHub & Firebase Hosting (`click-studio-953c2.web.app`)
 ```bash
 # 1. Code is already pushed to main on:
 #    https://github.com/usama29ch/click-studio-chishtian
 
-# 2. Authenticate Firebase CLI and deploy:
-npx -y firebase-tools@latest login
-npx -y firebase-tools@latest projects:create clickstudioctn   # if not created yet
-npx -y firebase-tools@latest deploy --only hosting
-
-# 3. Enable automatic direct-push GitHub CI/CD:
-npx -y firebase-tools@latest init hosting:github
+# 2. Automated direct-push CI/CD:
+#    Every push to `main` runs `.github/workflows/firebase-hosting-merge.yml`
+#    using repository secret `FIREBASE_SERVICE_ACCOUNT_CLICK_STUDIO_953C2`.
 ```
-This links the repository secret `FIREBASE_SERVICE_ACCOUNT_CLICKSTUDIOCTN` used by `.github/workflows/firebase-hosting-merge.yml` so every direct push to `main` deploys live automatically (no PR workflow).
